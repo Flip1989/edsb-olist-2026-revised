@@ -1,0 +1,46 @@
+date,model,dataset,accuracy,balanced_accuracy,precision,recall,f1,roc_auc,pr_auc,log_loss,brier,note
+2026-11-09,ZeroR (taxa do treino),train,0.921,0.5,0.0,0.0,0.0,0.5,0.079,0.277,0.073,
+2026-11-09,ZeroR (taxa do treino),validation,0.959,0.5,0.0,0.0,0.0,0.5,0.041,0.182,0.041,
+2026-11-09,OneR (árvore com 1 nível),train,0.921,0.5,0.0,0.0,0.0,0.655,0.128,0.261,0.07,
+2026-11-09,OneR (árvore com 1 nível),validation,0.959,0.5,0.0,0.0,0.0,0.551,0.045,0.236,0.053,
+2026-11-09,Regra: prazo mais curto do que o típico da rota,train,0.919,0.505,0.257,0.013,0.025,0.621,0.12,,,
+2026-11-09,Regra: prazo mais curto do que o típico da rota,validation,0.933,0.543,0.135,0.119,0.126,0.773,0.11,,,
+2026-11-09,Regressão logística (75 variáveis),train,0.922,0.532,0.589,0.067,0.121,0.789,0.31,0.231,0.063,seleção: todas
+2026-11-09,Regressão logística (75 variáveis),validation,0.955,0.518,0.222,0.043,0.072,0.821,0.162,0.159,0.041,seleção: todas
+2026-11-09,Regressão logística (48 variáveis),train,0.922,0.525,0.575,0.054,0.099,0.782,0.303,0.233,0.064,seleção: filtro
+2026-11-09,Regressão logística (48 variáveis),validation,0.955,0.527,0.277,0.06,0.099,0.817,0.165,0.16,0.041,seleção: filtro
+2026-11-09,"Regressão logística (48 variáveis), pesos balanceados",train,0.734,0.716,0.185,0.694,0.293,0.785,0.288,0.555,0.186,class_weight=balanced
+2026-11-09,"Regressão logística (48 variáveis), pesos balanceados",validation,0.719,0.731,0.101,0.744,0.177,0.813,0.162,0.557,0.188,class_weight=balanced
+2026-11-09,Árvore de decisão (profundidade 5),train,0.923,0.526,0.699,0.055,0.102,0.76,0.272,0.237,0.064,
+2026-11-09,Árvore de decisão (profundidade 5),validation,0.959,0.5,0.0,0.0,0.0,0.664,0.079,0.204,0.049,
+2026-11-09,"Árvore de decisão (profundidade 5), pesos balanceados",train,0.674,0.708,0.162,0.749,0.267,0.77,0.236,0.567,0.189,class_weight=balanced
+2026-11-09,"Árvore de decisão (profundidade 5), pesos balanceados",validation,0.458,0.589,0.053,0.733,0.099,0.675,0.096,0.772,0.277,class_weight=balanced
+2026-11-09,Random forest (100 árvores),train,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.052,0.009,
+2026-11-09,Random forest (100 árvores),validation,0.956,0.512,0.213,0.028,0.05,0.729,0.12,0.243,0.06,
+2026-11-09,"Random forest (100 árvores), pesos balanceados",train,0.999,0.999,0.988,1.0,0.994,1.0,1.0,0.076,0.011,class_weight=balanced
+2026-11-09,"Random forest (100 árvores), pesos balanceados",validation,0.953,0.517,0.174,0.043,0.069,0.724,0.116,0.254,0.063,class_weight=balanced
+2026-11-09,Gradient boosting,train,0.93,0.583,0.773,0.17,0.278,0.903,0.534,0.185,0.052,
+2026-11-09,Gradient boosting,validation,0.941,0.559,0.193,0.144,0.165,0.786,0.137,0.198,0.053,
+2026-11-09,"Gradient boosting, pesos balanceados",train,0.809,0.796,0.263,0.78,0.394,0.881,0.421,0.455,0.144,class_weight=balanced
+2026-11-09,"Gradient boosting, pesos balanceados",validation,0.681,0.693,0.086,0.707,0.153,0.779,0.142,0.614,0.212,class_weight=balanced
+2026-11-09,MLP (100 neurónios),train,0.965,0.809,0.913,0.624,0.741,0.978,0.866,0.093,0.026,
+2026-11-09,MLP (100 neurónios),validation,0.929,0.563,0.154,0.164,0.159,0.702,0.101,0.304,0.06,
+2026-11-09,Árvore de decisão (sem limite),train,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,
+2026-11-09,Árvore de decisão (sem limite),validation,0.782,0.549,0.06,0.295,0.099,0.549,0.046,7.84,0.218,
+2026-11-09,"Árvore de decisão (sem limite), pesos balanceados",train,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,class_weight=balanced
+2026-11-09,"Árvore de decisão (sem limite), pesos balanceados",validation,0.901,0.53,0.075,0.127,0.094,0.53,0.045,3.576,0.099,class_weight=balanced
+2026-11-09,k-nearest neighbors (k=25),train,0.923,0.523,0.678,0.048,0.09,0.847,0.33,0.209,0.061,
+2026-11-09,k-nearest neighbors (k=25),validation,0.949,0.539,0.211,0.093,0.129,0.685,0.099,0.324,0.055,
+2026-11-09,Regressão logística (sem 90 dias),train,0.922,0.524,0.575,0.051,0.094,0.782,0.305,0.233,0.064,variáveis: sem 90 dias
+2026-11-09,Regressão logística (sem 90 dias),validation,0.957,0.511,0.235,0.026,0.047,0.826,0.164,0.154,0.039,variáveis: sem 90 dias
+2026-11-09,"Gradient boosting, pesos balanceados (sem 90 dias)",train,0.812,0.8,0.267,0.785,0.399,0.884,0.429,0.45,0.142,variáveis: sem 90 dias
+2026-11-09,"Gradient boosting, pesos balanceados (sem 90 dias)",validation,0.688,0.704,0.089,0.722,0.158,0.787,0.157,0.62,0.214,variáveis: sem 90 dias
+2026-11-09,Regressão logística afinada,train,0.922,0.524,0.583,0.051,0.094,0.781,0.301,0.234,0.064,"afinação: C=0.1, l1_ratio=0.0, variáveis 48 (filtro)"
+2026-11-09,Regressão logística afinada,validation,0.955,0.528,0.264,0.062,0.101,0.819,0.169,0.163,0.042,"afinação: C=0.1, l1_ratio=0.0, variáveis 48 (filtro)"
+2026-11-09,Gradient boosting afinado,train,0.802,0.783,0.253,0.76,0.379,0.87,0.4,0.472,0.15,"afinação: l2_regularization=1.0, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20, variáveis sem 90 dias"
+2026-11-09,Gradient boosting afinado,validation,0.657,0.698,0.083,0.744,0.15,0.792,0.164,0.672,0.234,"afinação: l2_regularization=1.0, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20, variáveis sem 90 dias"
+2026-11-09,Random forest afinado,train,0.924,0.537,0.731,0.076,0.138,0.866,0.424,0.207,0.058,"afinação: max_depth=10, max_features=0.5, min_samples_leaf=50, variáveis sem 90 dias"
+2026-11-09,Random forest afinado,validation,0.959,0.5,0.0,0.0,0.0,0.781,0.143,0.199,0.048,"afinação: max_depth=10, max_features=0.5, min_samples_leaf=50, variáveis sem 90 dias"
+2026-11-09,Gradient boosting afinado,test,0.592,0.502,0.048,0.403,0.086,0.555,0.056,0.718,0.258,teste avaliado uma única vez; modelo retreinado com treino e validação
+2026-11-09,ZeroR (taxa do treino),test,0.952,0.5,0.0,0.0,0.0,0.5,0.048,0.198,0.046,referência; taxa do retreino
+2026-11-09,Regra: prazo mais curto do que o típico da rota,test,0.796,0.671,0.123,0.532,0.2,0.742,0.141,,,referência

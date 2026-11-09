@@ -1,0 +1,46 @@
+# requirements.txt: the packages this project asks for.
+#
+# HOW TO BUILD THE ENVIRONMENT (once, inside the project folder)
+#
+# In VS Code, the easy way:
+#   1. File > Open Folder, and choose the project folder.
+#   2. Ctrl+Shift+P (Cmd+Shift+P on a Mac) > Python: Create Environment > Venv
+#      > Python 3.13 > tick requirements.txt > OK.
+#   3. Wait a few minutes. A folder called .venv appears, and VS Code uses it.
+# In a terminal, do the same thing by hand:
+#   Windows:        python -m venv .venv
+#                   .venv\Scripts\activate
+#   Mac and Linux:  python3 -m venv .venv
+#                   source .venv/bin/activate
+#   Then, with (.venv) at the start of the line:
+#                   python -m pip install -r requirements.txt
+#
+# AFTERWARDS
+#   Check it:       python -c "import pandas, sklearn, ydata_profiling, plotly, skops"
+#   Save what was really installed, with exact versions:
+#                   python -m pip freeze > requirements-installed.txt
+#   A new package:  add its name at the end of this file, then run the
+#                   pip install line again. Commit this file.
+#   It broke:       delete the .venv folder and build it again. Nothing is lost:
+#                   .venv holds none of your work, and Git ignores it.
+#   Never copy a .venv to another computer. Send this file instead.
+#
+# Lines that start with # are comments. pip skips them.
+
+pandas
+numpy
+scikit-learn
+ydata-profiling
+# ydata-profiling still needs a piece that newer versions of setuptools removed:
+setuptools<81
+jupyter
+ipykernel
+black
+# Gráficos, como no notebook das aulas 6 e 7 (o professor acrescentou plotly ao requirements.txt da aula 3):
+plotly
+# Gravar a tabela de modelação em Parquet (notebook 01, secção 5.7):
+pyarrow
+# Gravar o dicionário de variáveis em Excel (notebook 01, secção 5.7):
+openpyxl
+# Gravar o modelo sem executar código ao abrir (W5, Hugging Face II, slide 26; notebook 02, secção 8.4):
+skops

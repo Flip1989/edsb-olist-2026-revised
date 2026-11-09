@@ -1,0 +1,97 @@
+{
+  "modelo": "Gradient boosting afinado",
+  "ficheiro": "olist-atraso-modelo.skops",
+  "algoritmo": "HistGradientBoostingClassifier",
+  "hiperparametros": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "variaveis_numericas": [
+    "n_items",
+    "n_products",
+    "n_sellers",
+    "freight_total",
+    "seller_deadline_max",
+    "transport_slack_min",
+    "freight_price_ratio",
+    "weight_max",
+    "volume_max",
+    "n_categories",
+    "n_payment_types",
+    "installments_max",
+    "voucher_used",
+    "payment_total",
+    "customer_lat",
+    "customer_lng",
+    "seller_lat",
+    "seller_lng",
+    "distance_min_km",
+    "approval_hours",
+    "approval_month",
+    "approval_weekday",
+    "approval_hour",
+    "holidays_in_window",
+    "volume_7d",
+    "volume_7d_ratio",
+    "seller_n_orders_all",
+    "seller_handover_late_rate_all",
+    "seller_review_mean_all",
+    "seller_late_rate_smooth_all",
+    "seller_handover_late_rate_smooth_all",
+    "seller_new",
+    "route_n_orders_all",
+    "route_late_rate_smooth_all",
+    "category_late_rate_smooth_all",
+    "route_typical_days_all",
+    "promised_slack_days_all"
+  ],
+  "variaveis_categoricas": [
+    "main_category",
+    "main_payment_type",
+    "customer_state",
+    "seller_state",
+    "customer_region",
+    "seller_region",
+    "route_state",
+    "route_region"
+  ],
+  "target": "atraso = 1 se a entrega foi num dia posterior ao dia estimado (datas de calendário)",
+  "momento_da_previsao": "aprovação da encomenda",
+  "treino": {
+    "encomendas": 96189,
+    "aprovadas_de": "2017-01-05",
+    "aprovadas_ate": "2018-08-29",
+    "taxa_de_atraso": 0.06789757664597823
+  },
+  "avaliacao": {
+    "pr_auc_validacao": 0.16398083353895573,
+    "pr_auc_medio_quatro_voltas": 0.1441130026633211,
+    "pr_auc_teste": 0.055829232130396395,
+    "pr_auc_teste_regra_de_negocio": 0.1411426849179636,
+    "taxa_de_atraso_teste": 0.0478846307067166,
+    "recall_k20_teste_modelo": 0.1048252911813644,
+    "recall_k20_teste_regra_de_negocio": 0.19966722129783693
+  },
+  "regra_de_negocio": {
+    "variavel": "promised_slack_days_all",
+    "risco": "folga com o sinal trocado (folga mais curta = mais risco)",
+    "sinalizadas": "folga < 0",
+    "mediana_para_valores_em_falta": 11.209076576071272
+  },
+  "monitorizacao": {
+    "variavel": "promised_slack_days_90d",
+    "folga_mediana_treino": 10.949790376442015,
+    "folga_mediana_mensal_minima": 4.651758922694906,
+    "folga_mediana_mensal_maxima": 19.94958418125085,
+    "parte_com_folga_ate_5_dias_treino": 0.1718907567393361
+  },
+  "versoes": {
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3",
+    "skops": "0.16.0"
+  }
+}

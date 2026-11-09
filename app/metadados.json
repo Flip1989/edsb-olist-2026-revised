@@ -1,0 +1,89 @@
+{
+  "title": "Olist — Prioridades de intervenção",
+  "test_start": "2018-07-01",
+  "test_end": "2018-08-29",
+  "rows": 12551,
+  "days": 58,
+  "training_rows": 77892,
+  "features": [
+    "n_items",
+    "n_products",
+    "n_sellers",
+    "freight_total",
+    "seller_deadline_max",
+    "transport_slack_min",
+    "freight_price_ratio",
+    "weight_max",
+    "volume_max",
+    "n_categories",
+    "n_payment_types",
+    "installments_max",
+    "voucher_used",
+    "payment_total",
+    "customer_lat",
+    "customer_lng",
+    "seller_lat",
+    "seller_lng",
+    "distance_min_km",
+    "approval_hours",
+    "approval_month",
+    "approval_weekday",
+    "approval_hour",
+    "holidays_in_window",
+    "volume_7d",
+    "volume_7d_ratio",
+    "seller_n_orders_all",
+    "seller_handover_late_rate_all",
+    "seller_review_mean_all",
+    "seller_late_rate_smooth_all",
+    "seller_handover_late_rate_smooth_all",
+    "seller_new",
+    "route_n_orders_all",
+    "route_late_rate_smooth_all",
+    "category_late_rate_smooth_all",
+    "route_typical_days_all",
+    "promised_slack_days_all",
+    "main_category",
+    "main_payment_type",
+    "customer_state",
+    "seller_state",
+    "customer_region",
+    "seller_region",
+    "route_state",
+    "route_region"
+  ],
+  "model_parameters": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3",
+    "skops": "0.16.0"
+  },
+  "scores": {
+    "Modelo": {
+      "average_precision": 0.055829232130396395,
+      "selecionadas_k20": 1124,
+      "atrasos_k20": 63,
+      "recall_k20": 0.1048252911813644
+    },
+    "Regra de negócio": {
+      "average_precision": 0.1411426849179636,
+      "selecionadas_k20": 1124,
+      "atrasos_k20": 120,
+      "recall_k20": 0.19966722129783693
+    }
+  },
+  "rule_missing_slack_median": 11.709294908980223,
+  "mode": "Scores pré-calculados: modelo retreinado com encomendas aprovadas e com data estimada antes de julho de 2018; sem treino no teste.",
+  "limitations": [
+    "O modelo foi escolhido na validação de maio e junho de 2018 e nas quatro voltas temporais; no teste, ficou abaixo da regra de negócio.",
+    "Apenas encomendas entregues. Seleção sobre o lote diário completo, não decisão imediata em cada aprovação.",
+    "Scores não calibrados; identificar um atraso não demonstra que uma intervenção o evitaria."
+  ]
+}
