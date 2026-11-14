@@ -37,7 +37,9 @@ that an intervention will prevent a delay or improve reviews.
 - **Test:** PR-AUC of 0.056 for the model, 0.141 for the business rule and 0.048 for a
   model without information. With 20 orders handled per day, the rule identifies 20.0%
   of the late orders and the model 10.5%. The test period shows a shift in the data:
-  much shorter promised deadlines and a different geography of delays.
+  much shorter promised deadlines and a different geography of delays. The end of
+  the data (right censoring) does not explain it: without the last orders of the
+  period, the result is the same (notebook 02, section 6.4.3).
 - **Recommendation:** use the business rule to choose the orders to handle each day,
   test the model only in a pilot with a control group, and monitor the promised
   deadline every week. Details in `notebooks/02_modelos.ipynb`, section 9, and in the
@@ -116,16 +118,22 @@ Other checks, from the project folder with the environment active:
 | Run the tests | `python -m unittest` |
 
 The demo app runs locally with `pip install gradio==6.31.0 -r app/requirements.txt`
-and `python app/app.py` (see `app/README.md`).
+and `python app/app.py` (see `app/README.md`). It is published as a Hugging Face Space:
+https://huggingface.co/spaces/FilipeJorge/G5-demo-priorizacao
+
+`requirements.txt` lists the packages without versions. The versions that trained and
+saved the model (scikit-learn 1.9.1, pandas 2.3.3, skops 0.16.0) are recorded in
+`models/config.json`; use them to open the exported model.
 
 ## How we work with Git
 
-- `main` always works. Nobody commits directly to `main`.
-- One branch per task (`feat/...`, `fix/...`, `docs/...`), merged through a pull
-  request reviewed by another member.
+- The project was developed in an earlier repository,
+  [Flip1989/edsb-olist-2026](https://github.com/Flip1989/edsb-olist-2026), which keeps
+  the full commit history and the pull requests.
+- This repository holds the final, consolidated version that the professors assess.
 - Each commit does one thing, with a message that says what it does.
 - Notebooks are committed as `.ipynb`, with their results.
-- Milestones (status reports, final delivery) are marked with a tag.
+- The final delivery is marked with a tag.
 
 ## Acknowledgments and references
 
