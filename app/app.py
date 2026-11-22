@@ -38,10 +38,10 @@ with gr.Blocks(title='Olist | Prioridades de intervenção', delete_cache=(3600,
             '<h1>Onde deve a equipa intervir?</h1>'
             '<p>Escolha um lote diário, defina a capacidade e compare duas formas de priorizar encomendas.</p></div>')
     gr.Markdown('**Demonstração histórica · julho–agosto de 2018**  \n'
-                'Scores calculados com informação disponível na aprovação. A seleção é feita sobre o **lote diário completo**.')
+                'Riscos calculados só com a informação disponível na aprovação. A seleção é feita sobre o **lote diário completo**.')
     with gr.Row():
         day = gr.Dropdown(choices=DATES, value=DATES[0], label='1 · Dia do lote', allow_custom_value=False)
-        strategy = gr.Radio(choices=STRATEGIES, value='Modelo', label='2 · Estratégia de priorização')
+        strategy = gr.Radio(choices=STRATEGIES, value=META['recommended'], label='2 · Estratégia de priorização')
         capacity = gr.Slider(1,50,value=20,step=1,label='3 · Capacidade da equipa (encomendas/dia)')
     with gr.Row():
         run = gr.Button('Gerar prioridades', variant='primary')
@@ -50,9 +50,10 @@ with gr.Blocks(title='Olist | Prioridades de intervenção', delete_cache=(3600,
     selected_result = gr.HTML()
     alternative_result = gr.HTML()
     table = gr.Dataframe(label='Encomendas selecionadas · da maior para a menor prioridade', interactive=False, wrap=True)
-    gr.Markdown('**Como ler:** score maior = maior prioridade pelo modelo; folga menor = maior prioridade pela regra. '
-                'O score **não é uma percentagem de probabilidade calibrada**. '
-                'A rota apresentada é a do vendedor com a folga do prazo mais apertada; em encomendas com vários vendedores não representa todos os percursos. '
+    gr.Markdown('**Como ler:** cada estratégia ordena pelo seu risco estimado, do maior para o menor; na regra, o risco sobe quando a folga desce. '
+                'Os riscos são **probabilidades calibradas** com as voltas temporais do notebook 02 (secção 4.2): um risco de 20% significa que, '
+                'no passado, cerca de 1 em cada 5 encomendas com esse risco atrasou. Como a taxa de atraso muda de mês para mês, a calibração é aproximada. '
+                'A rota apresentada é a do vendedor principal (o do item mais caro); em encomendas com vários vendedores não representa todos os percursos. '
                 'Campos vazios indicam ausência de histórico; a regra utiliza a mediana aprendida no retreino nesses casos.')
     download = gr.File(label='Descarregar a lista selecionada (CSV)', interactive=False)
     detail = gr.Markdown()
@@ -63,8 +64,9 @@ with gr.Blocks(title='Olist | Prioridades de intervenção', delete_cache=(3600,
         gr.Markdown(
             f"Esta aplicação utiliza **{META['rows']:,} encomendas reais** em **{META['days']} dias**, "
             f"com previsões previamente calculadas pelo modelo do projeto, retreinado em **{META['training_rows']:,} encomendas** antes do teste.\n\n"
-            f"**Modelo:** HistGradientBoostingClassifier com pesos balanceados, {len(META['features'])} variáveis; hiperparâmetros e resultados em metadados.json. "
-            'Não há treino nem inferência adicional ao clicar: a aplicação consulta os scores históricos, ordena o lote e calcula as métricas.\n\n'
+            f"**Modelo:** {META['model']}, {len(META['features'])} variáveis, sem pesos por classe e com o risco calibrado; hiperparâmetros e resultados em metadados.json. "
+            f"**Sistema escolhido antes do teste:** {META['chosen_before_test']}. **Sistema recomendado para o piloto:** {META['recommended']}. "
+            'Não há treino nem inferência adicional ao clicar: a aplicação consulta os riscos já calculados, ordena o lote e calcula as métricas.\n\n'
             '**Regra:** menor folga entre o prazo prometido e o tempo histórico da rota. '
             '**Acaso:** ordenação pseudoaleatória fixa, independente do resultado; serve apenas de referência. '
             'Empates das estratégias principais preservam a ordem original do conjunto.\n\n'

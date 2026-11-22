@@ -1,16 +1,15 @@
-tentativa,o que se tentou e porquê,modelo,pr_auc validação,decisão
-1,Referência: taxa de atraso para todas,ZeroR (taxa do treino),0.041,referência mínima
-2,Referência: regra de negócio do prazo,Regra: prazo mais curto do que o típico da rota,0.11,referência de negócio
-3,"Regressão logística, 75 variáveis",Regressão logística (75 variáveis),0.162,posta de parte: a de 48 variáveis é melhor e mais simples
-4,"Regressão logística, 48 variáveis (filtro)",Regressão logística (48 variáveis),0.165,fica: melhor da secção 3
-5,Pesos balanceados na regressão logística,"Regressão logística (48 variáveis), pesos balanceados",0.162,posta de parte
-6,Gradient boosting com pesos balanceados,"Gradient boosting, pesos balanceados",0.142,fica para afinar
-7,"Random forest, 100 árvores",Random forest (100 árvores),0.12,fica para afinar
-8,"MLP, 100 neurónios",MLP (100 neurónios),0.101,posta de parte: overfitting
-9,"k-nearest neighbors, k=25",k-nearest neighbors (k=25),0.099,posta de parte
-10,"Árvore com profundidade 5, pesos balanceados","Árvore de decisão (profundidade 5), pesos balanceados",0.096,posta de parte
-11,Regressão logística sem as versões dos 90 dias,Regressão logística (sem 90 dias),0.164,"posta de parte: na afinação, a lista do filtro foi melhor (3.8.4)"
-12,Gradient boosting com pesos sem as versões dos 90 dias,"Gradient boosting, pesos balanceados (sem 90 dias)",0.157,"fica: na afinação, a melhor combinação usa esta lista (3.8.5)"
-13,"Afinação da regressão logística (melhor: C=0.1, l1_ratio=0, 48 (filtro))",Regressão logística afinada,0.169,posta de parte: média nas quatro voltas abaixo do gradient boosting e abaixo da regra de negócio nas voltas 1 e 2 (3.9.3)
-14,Afinação do gradient boosting com pesos (melhor combinação da grelha),Gradient boosting afinado,0.164,escolhido: maior média nas quatro voltas (3.9.3)
-15,Afinação do random forest (melhor combinação da grelha),Random forest afinado,0.143,posto de parte: média nas quatro voltas abaixo do gradient boosting (3.9.3)
+tentativa,o que se tentou e porquê,modelo,pr_auc validação,ganho validação,decisão
+1,Referência: taxa de atraso para todas,ZeroR (taxa do treino),0.04,1.0,referência mínima
+2,Referência: regra de negócio do prazo,Regra: prazo mais curto do que o típico da rota,0.108,2.67,referência de negócio: ganho médio abaixo do melhor modelo (3.9.3)
+3,"Referência: uma variável, um corte",OneR (árvore com 1 nível),0.044,1.09,referência mínima
+4,Pesos balanceados na regressão logística,"Regressão logística, pesos balanceados",0.152,3.78,posta de parte: não melhora a ordenação e estraga a calibração (3.1)
+5,"Regressão logística (39 variáveis), hiperparâmetros por omissão",Regressão logística (39 variáveis),0.155,3.86,segue para afinação
+6,"Gradient boosting, hiperparâmetros por omissão",Gradient boosting,0.148,3.66,segue para afinação
+7,"Random forest (100 árvores), hiperparâmetros por omissão",Random forest (100 árvores),0.126,3.12,segue para afinação
+8,"Árvore de decisão (profundidade 5), hiperparâmetros por omissão",Árvore de decisão (profundidade 5),0.099,2.46,posto de parte: fora dos três melhores na validação
+9,"MLP (100 neurónios), hiperparâmetros por omissão",MLP (100 neurónios),0.095,2.37,posto de parte: fora dos três melhores na validação
+10,"k-nearest neighbors (k=25), hiperparâmetros por omissão",k-nearest neighbors (k=25),0.092,2.29,posto de parte: fora dos três melhores na validação
+11,"Árvore de decisão (sem limite), hiperparâmetros por omissão",Árvore de decisão (sem limite),0.047,1.17,posto de parte: fora dos três melhores na validação
+12,"Afinação da regressão logística (melhor: C=0.1, l1_ratio=0.0)",Regressão logística afinada,0.156,3.88,"posto de parte: ganho médio nas quatro voltas de 2.12, abaixo de Random forest afinado (3.9.3)"
+13,Afinação do gradient boosting (melhor combinação da grelha),Gradient boosting afinado,0.154,3.81,"posto de parte: ganho médio nas quatro voltas de 2.40, abaixo de Random forest afinado (3.9.3)"
+14,Afinação do random forest (melhor combinação da grelha),Random forest afinado,0.149,3.69,escolhido entre os modelos: maior ganho médio nas quatro voltas (2.43) (3.9.3)

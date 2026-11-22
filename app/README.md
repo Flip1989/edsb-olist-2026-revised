@@ -24,17 +24,17 @@ Localmente: `pip install gradio==6.31.0 -r requirements.txt` e `python app.py`.
 
 ## Origem
 
-Os ficheiros encomendas_demo.csv e metadados.json são gerados pela secção 8.5 do notebook 02_modelos.ipynb, com os scores da secção 6.2: gradient boosting afinado, com 45 variáveis, retreinado com as encomendas aprovadas e com data estimada anteriores a 2018-07-01. Não são previsões do modelo final treinado com todo o dataset.
+Os ficheiros encomendas_demo.csv e metadados.json são gerados pela secção 8.5 do notebook 02_modelos.ipynb, com os riscos da secção 6.2: o modelo escolhido nas quatro voltas temporais (random forest afinado, 39 variáveis), retreinado com as encomendas aprovadas e com data estimada anteriores a 2018-07-01, e a regra de negócio; ambos com o risco calibrado (secção 4.2). Não são previsões do modelo final treinado com todo o dataset.
 
-A aplicação repete, de forma interativa, previsões reais: os botões ordenam scores já calculados e não executam um novo modelo. O target não participa na ordenação. Consulte metadados.json para versões, parâmetros, métricas reproduzidas e limitações.
+A aplicação repete, de forma interativa, previsões reais: os botões ordenam riscos já calculados e não executam um novo modelo. O target não participa na ordenação. Consulte metadados.json para versões, parâmetros, métricas reproduzidas e limitações.
 
 ## Limites
 
 - Seleção em lote diário completo; não representa decisão imediata em cada aprovação.
 - Só encomendas entregues; cancelamentos e não entregas não são avaliados.
-- Score do modelo não calibrado: não interpretar como probabilidade percentual.
+- Risco calibrado com o passado: a taxa de atraso muda de mês para mês, por isso a probabilidade é aproximada (no teste, o modelo estimou em média 9,4% para 4,8% de atrasos observados).
 - Resultados conhecidos não provam que uma intervenção evitaria atrasos.
-- No período de teste, o modelo ficou abaixo da regra de negócio (ver metadados.json); um dia isolado não permite comparar as estratégias.
+- No período de teste, o modelo ficou abaixo da regra de negócio (ver metadados.json); por isso, a estratégia sugerida por omissão é a regra, recomendada para o piloto. Um dia isolado não permite comparar as estratégias.
 - Os valores do target estão ocultos na interface, mas não protegidos no repositório público.
 - Acaso é uma referência determinística com seed lógico 42 via SHA-256; não replica a amostra aleatória exata do notebook.
 
