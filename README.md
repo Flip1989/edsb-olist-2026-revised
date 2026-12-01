@@ -27,23 +27,35 @@ that an intervention will prevent a delay or improve reviews.
 
 ## Main results
 
-- **Data:** 96,189 delivered orders approved from January 2017 to August 2018, with 75
-  candidate features known at approval. Temporal split: training up to April 2018,
-  validation in May and June 2018, test in July and August 2018.
-- **Model:** tuned gradient boosting (`HistGradientBoostingClassifier`, balanced class
-  weights, 45 features), chosen by the mean PR-AUC over four temporal folds.
-- **Validation:** PR-AUC of 0.164, against 0.110 for a business rule (shortest promised
-  deadline relative to the usual delivery time of the route).
-- **Test:** PR-AUC of 0.056 for the model, 0.141 for the business rule and 0.048 for a
-  model without information. With 20 orders handled per day, the rule identifies 20.0%
-  of the late orders and the model 10.5%. The test period shows a shift in the data:
-  much shorter promised deadlines and a different geography of delays. The end of
-  the data (right censoring) does not explain it: without the last orders of the
-  period, the result is the same (notebook 02, section 6.4.3).
-- **Recommendation:** use the business rule to choose the orders to handle each day,
-  test the model only in a pilot with a control group, and monitor the promised
-  deadline every week. Details in `notebooks/02_modelos.ipynb`, section 9, and in the
-  Model Card (`models/README.md`).
+- **Data:** 96,189 delivered orders approved from January 2017 to August 2018, with 39 
+candidate features known at approval. Temporal split: training up to April 2018, 
+validation in May and June 2018, test in July and August 2018. 
+The training set only keeps orders whose outcome was already known when validation 
+starts; validation and test keep every order of their period.
+No data leakage: every exploration and decision uses the training set only, and a 
+time-cut test (scripts/teste_fuga_informacao.py) confirms, order by order, that no 
+feature uses information from after approval (notebook 01, section 5.6).
+- **Model:** tuned random forest (RandomForestClassifier, 39 features, no class weights), 
+chosen before the test by the mean gain over chance (PR-AUC divided by the late rate) 
+across four temporal folds: 2.43, against 1.82 for a business rule (shortest promised 
+deadline relative to the usual delivery time of the route). The model beat the rule in
+all four folds. In validation, its PR-AUC is 0.149, against 0.108 for the rule.
+- **Calibrated risk:** the scores of the model and of the rule are turned into probabilities 
+with Platt scaling, fitted on out-of-sample fold predictions. The calibration keeps the 
+ranking but overestimates the level when the late rate drops.
+**Test:** PR-AUC of 0.055 for the model, 0.141 for the business rule and 0.048 for a model
+without information. With 20 orders handled per day, the rule identifies 20.0% of the late 
+orders and the model 10.0%. The test period shows a shift in the data: much shorter promised
+deadlines (median slack of 4.6 days, against 11.9 in training) and a different geography of
+delays, and the route-history features the model relies on stopped ranking orders. 
+The end of the data (right censoring) does not explain it: without the last orders of the 
+period, the result is the same (notebook 02, section 6.4.3).
+- **Recommendation:** start a pilot with a control group using the business rule to choose the 
+orders to handle each day, keep the model under observation, and monitor the promised deadline 
+every week. This recommendation was made after seeing the test, so the pilot is what confirms it.
+Possible model improvements were considered but not carried out: the expected gain is small and
+could not be measured independently on a test set already used (section 9.5).
+Details in `notebooks/02_modelos.ipynb`, section 9, and in the Model Card (`models/README.md`). 
 
 ## What is in this folder
 

@@ -1,4 +1,4 @@
-"""Lógica da demonstração; não treina modelos e não usa targets para ordenar."""
+"""Lógica da demonstração: não treina modelos e não usa o resultado observado para ordenar."""
 from pathlib import Path
 import hashlib
 import json
@@ -48,9 +48,10 @@ def table_for(part, revealed=False):
         'Rota principal': part.route_state.to_numpy(),
         'Vendedores': part.n_sellers.astype(int).to_numpy(),
         'Prazo (dias)': part.promised_days.to_numpy(),
-        'Tempo histórico (dias)': part.route_typical_days_all.round(1).to_numpy(),
-        'Folga (dias)': part.promised_slack_days_all.round(1).to_numpy(),
-        'Score do modelo (0–100)': (part.score_modelo*100).round(1).to_numpy(),
+        'Tempo típico da rota (dias)': part.route_typical_days.round(1).to_numpy(),
+        'Folga (dias)': part.promised_slack_days.round(1).to_numpy(),
+        'Risco do modelo (%)': (part.score_modelo*100).round(1).to_numpy(),
+        'Risco da regra (%)': (part.score_regra*100).round(1).to_numpy(),
     })
     if revealed:
         table['Resultado observado'] = part.atraso.map({0:'A tempo',1:'Atrasou'}).to_numpy()
