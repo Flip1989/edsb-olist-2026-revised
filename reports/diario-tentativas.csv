@@ -1,16 +1,16 @@
 tentativa,o que se tentou e porquê,modelo,pr_auc validação,decisão
-1,Referência: taxa de atraso para todas,ZeroR (taxa do treino),0.041,referência mínima
-2,Referência: regra de negócio do prazo,Regra: prazo mais curto do que o típico da rota,0.11,referência de negócio
-3,"Regressão logística, 75 variáveis",Regressão logística (75 variáveis),0.162,posta de parte: a de 48 variáveis é melhor e mais simples
-4,"Regressão logística, 48 variáveis (filtro)",Regressão logística (48 variáveis),0.165,fica: melhor da secção 3
-5,Pesos balanceados na regressão logística,"Regressão logística (48 variáveis), pesos balanceados",0.162,posta de parte
-6,Gradient boosting com pesos balanceados,"Gradient boosting, pesos balanceados",0.142,fica para afinar
-7,"Random forest, 100 árvores",Random forest (100 árvores),0.12,fica para afinar
-8,"MLP, 100 neurónios",MLP (100 neurónios),0.101,posta de parte: overfitting
-9,"k-nearest neighbors, k=25",k-nearest neighbors (k=25),0.099,posta de parte
-10,"Árvore com profundidade 5, pesos balanceados","Árvore de decisão (profundidade 5), pesos balanceados",0.096,posta de parte
-11,Regressão logística sem as versões dos 90 dias,Regressão logística (sem 90 dias),0.164,"posta de parte: na afinação, a lista do filtro foi melhor (3.8.4)"
-12,Gradient boosting com pesos sem as versões dos 90 dias,"Gradient boosting, pesos balanceados (sem 90 dias)",0.157,"fica: na afinação, a melhor combinação usa esta lista (3.8.5)"
-13,"Afinação da regressão logística (melhor: C=0.1, l1_ratio=0, 48 (filtro))",Regressão logística afinada,0.169,posta de parte: média nas quatro voltas abaixo do gradient boosting e abaixo da regra de negócio nas voltas 1 e 2 (3.9.3)
-14,Afinação do gradient boosting com pesos (melhor combinação da grelha),Gradient boosting afinado,0.164,escolhido: maior média nas quatro voltas (3.9.3)
-15,Afinação do random forest (melhor combinação da grelha),Random forest afinado,0.143,posto de parte: média nas quatro voltas abaixo do gradient boosting (3.9.3)
+1,Referência: taxa de atraso para todas,ZeroR (taxa do treino),0.064,referência mínima
+2,Referência: regra de negócio do prazo,Regra: prazo mais curto do que o típico da rota,0.117,referência de negócio
+3,"Regressão logística, 75 variáveis",Regressão logística (75 variáveis),0.168,posta de parte: a de 48 variáveis é melhor e mais simples
+4,"Regressão logística, 48 variáveis (filtro)",Regressão logística (48 variáveis),0.172,fica: melhor da secção 3
+5,Pesos balanceados na regressão logística,"Regressão logística (48 variáveis), pesos balanceados",0.17,posta de parte
+6,Gradient boosting com pesos balanceados,"Gradient boosting, pesos balanceados",0.153,fica para afinar
+7,"Random forest, 100 árvores",Random forest (100 árvores),0.146,fica para afinar
+8,"MLP, 100 neurónios",MLP (100 neurónios),0.125,posta de parte: overfitting
+9,"k-nearest neighbors, k=25",k-nearest neighbors (k=25),0.13,posta de parte
+10,"Árvore com profundidade 5, pesos balanceados","Árvore de decisão (profundidade 5), pesos balanceados",0.119,posta de parte
+11,Regressão logística sem as versões dos 90 dias,Regressão logística (sem 90 dias),0.17,"posta de parte: na afinação, a lista do filtro foi melhor (3.8.4)"
+12,Gradient boosting com pesos sem as versões dos 90 dias,"Gradient boosting, pesos balanceados (sem 90 dias)",0.168,"fica: na afinação, a melhor combinação usa esta lista (3.8.5)"
+13,"Afinação da regressão logística (melhor: C=0.1, l1_ratio=1, 48 (filtro))",Regressão logística afinada,0.177,posta de parte: média nas quatro voltas abaixo do gradient boosting e abaixo da regra de negócio nas voltas 1 e 2 (3.9.3)
+14,Afinação do gradient boosting com pesos (melhor combinação da grelha),Gradient boosting afinado,0.175,escolhido: maior média nas quatro voltas (3.9.3)
+15,Afinação do random forest (melhor combinação da grelha),Random forest afinado,0.164,posto de parte: média nas quatro voltas abaixo do gradient boosting (3.9.3)

@@ -1,5 +1,5 @@
 {
-  "title": "Olist — Prioridades de intervenção",
+  "title": "Olist — Operação diária",
   "test_start": "2018-07-01",
   "test_end": "2018-08-29",
   "rows": 12551,
@@ -65,24 +65,31 @@
     "pandas": "2.3.3",
     "skops": "0.16.0"
   },
+  "min_route_history": 10,
   "scores": {
-    "Modelo": {
-      "average_precision": 0.055829232130396395,
+    "Regra + modelo": {
       "selecionadas_k20": 1124,
-      "atrasos_k20": 63,
-      "recall_k20": 0.1048252911813644
+      "atrasos_k20": 119,
+      "recall_k20": 0.19800332778702162
     },
     "Regra de negócio": {
-      "average_precision": 0.1411426849179636,
       "selecionadas_k20": 1124,
       "atrasos_k20": 120,
-      "recall_k20": 0.19966722129783693
+      "recall_k20": 0.19966722129783693,
+      "average_precision": 0.1411426849179636
+    },
+    "Modelo": {
+      "selecionadas_k20": 1124,
+      "atrasos_k20": 63,
+      "recall_k20": 0.1048252911813644,
+      "average_precision": 0.055829232130396395
     }
   },
   "rule_missing_slack_median": 11.709294908980223,
   "mode": "Scores pré-calculados: modelo retreinado com encomendas aprovadas e com data estimada antes de julho de 2018; sem treino no teste.",
   "limitations": [
     "O modelo foi escolhido na validação de maio e junho de 2018 e nas quatro voltas temporais; no teste, ficou abaixo da regra de negócio.",
+    "A regra + modelo foi definida depois da avaliação no teste, com base na validação; no teste, identificou praticamente os mesmos atrasos que a regra.",
     "Apenas encomendas entregues. Seleção sobre o lote diário completo, não decisão imediata em cada aprovação.",
     "Scores não calibrados; identificar um atraso não demonstra que uma intervenção o evitaria."
   ]

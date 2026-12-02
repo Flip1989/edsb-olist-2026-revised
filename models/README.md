@@ -1,7 +1,7 @@
 # Model Card: risco de atraso das encomendas Olist
 
 ## Uso pretendido
-Ordenar, no momento da aprovação, as encomendas pelo risco de chegarem depois da data estimada, para a equipa de operações escolher em quais intervir (as *k* de maior risco por dia). Uma pessoa decide sempre a intervenção.
+Ordenar, no momento da aprovação, as encomendas pelo risco de chegarem depois da data estimada, para a equipa de operações escolher em quais intervir (as *k* de maior prioridade por dia). Na utilização recomendada, a regra de negócio ordena as encomendas e o modelo apoia-a em dois casos: define a ordem entre encomendas com a mesma folga e a prioridade das encomendas de rotas com menos de 10 entregas anteriores (`regra_mais_modelo` em `config.json`). Uma pessoa decide sempre a intervenção.
 
 ## Usos excluídos
 - Decisões automáticas sem revisão humana.
@@ -12,16 +12,19 @@ Ordenar, no momento da aprovação, as encomendas pelo risco de chegarem depois 
 Brazilian E-Commerce Public Dataset by Olist (Kaggle). Treino final com 96.189 encomendas aprovadas de 2017-01-05 a 2018-08-29 (taxa de atraso de 6,8%). Só variáveis conhecidas na aprovação: 37 numéricas e 8 categóricas (ver `config.json`).
 
 ## Avaliação (antes do retreino final)
-- PR-AUC na validação (maio e junho de 2018): 0,164; média nas quatro voltas temporais: 0,144.
+- PR-AUC na validação (maio e junho de 2018): 0,175; média nas quatro voltas temporais: 0,157.
 - Teste (julho e agosto de 2018, taxa de atraso de 4,8%): PR-AUC de 0,056 no modelo e de 0,141 na regra de negócio.
 - Com 20 encomendas tratadas por dia no teste, o modelo identificou 10,5% dos atrasos e a regra de negócio 20,0%.
+- Regra + modelo (modelo no desempate e nas rotas com menos de 10 entregas anteriores): com 20 encomendas por dia, 17,0% dos atrasos na validação, face a 16,2% da regra, e 19,8% no teste. Foi definida depois da avaliação no teste, com base na validação.
 
 ## Limitações
 - No teste, os prazos prometidos encurtaram muito e a geografia dos atrasos mudou; o modelo, que além da folga do prazo usa o histórico e a geografia, ficou abaixo da regra de negócio.
 - Cerca de 20 meses de dados: não é possível estimar a sazonalidade.
 - O efeito real de intervir nos atrasos e nas reviews não foi medido.
+- Se a equipa intervier nas encomendas priorizadas, algumas podem deixar de atrasar por causa da intervenção, o que afeta a comparação com dados novos.
 
 ## Recomendações de uso
-- Com os resultados disponíveis, usar a regra de negócio (`regra_de_negocio` em `config.json`) para escolher as encomendas.
-- Usar o modelo só no piloto (grupos de controlo, regra e modelo), retreinado todos os meses.
-- Acompanhar todas as semanas a folga mediana do prazo prometido e a proporção de encomendas com folga de 5 dias ou menos (`monitorizacao` em `config.json`); comparar cada semana com as semanas anteriores e, se a folga encurtar muito, usar a regra até ao retreino.
+- Usar a regra de negócio como sistema principal, com o modelo no desempate entre encomendas com a mesma folga e nas rotas com menos de 10 entregas anteriores (`regra_de_negocio` e `regra_mais_modelo` em `config.json`).
+- Retreinar o modelo todos os meses com as encomendas já entregues, mantendo apenas as que têm data estimada anterior à data do retreino.
+- Todos os meses, comparar o modelo com a regra nas encomendas novas (PR-AUC e atrasos identificados com *k* encomendas por dia). A regra é a referência; o modelo só passa a decidir se ficar à frente durante vários meses seguidos (por exemplo, 3), com o critério definido antes.
+- Acompanhar todas as semanas a folga mediana do prazo prometido e a proporção de encomendas com folga de 5 dias ou menos (`monitorizacao` em `config.json`), comparando cada semana com as semanas anteriores.

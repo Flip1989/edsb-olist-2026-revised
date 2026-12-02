@@ -1,8 +1,8 @@
 ---
-title: Olist Prioridades
+title: Olist Operação Diária
 emoji: 📦
-colorFrom: green
-colorTo: blue
+colorFrom: blue
+colorTo: indigo
 sdk: gradio
 sdk_version: 6.31.0
 python_version: '3.12'
@@ -10,34 +10,71 @@ app_file: app.py
 pinned: false
 ---
 
-# Olist — Prioridades de intervenção
+# Olist — Operação diária
 
-Demonstração académica de priorização de encomendas do projeto Enterprise Data Science Bootcamp.
+Aplicação de demonstração do projeto Enterprise Data Science Bootcamp (grupo 05).
+Mostra, para cada dia de aprovação, a lista de encomendas a acompanhar e o detalhe
+de cada encomenda.
 
-Escolher um dia, estratégia e capacidade; consultar as prioridades; revelar os resultados históricos e comparar modelo, regra e acaso; descarregar CSV.
+## Lógica de priorização
+
+Estratégia recomendada, **Regra + modelo**:
+
+1. Cada encomenda tem um lugar na lista da regra (folga mais apertada primeiro) e um
+   lugar na lista do modelo (maior score primeiro). As duas listas têm todas as
+   encomendas do dia.
+2. Se a rota tiver pelo menos `min_route_history` entregas anteriores (10, definido nos
+   metadados), conta o lugar da regra; caso contrário, conta o lugar do modelo.
+3. Ordena-se pelo lugar que conta. Em empate, decide o score do modelo.
+4. A capacidade da equipa define quantas encomendas ficam prioritárias.
+
+As estratégias **Regra de negócio** e **Modelo** estão disponíveis tal como foram
+avaliadas no notebook; **Acaso** é uma ordenação pseudoaleatória fixa, que só aparece na comparação dos resultados,
+como referência.
+
+## Utilização
+
+1. Escolher o dia de aprovação, a estratégia e a capacidade da equipa.
+2. Consultar a lista: score (0–100), folga e estado. Uma folga com asterisco indica uma rota
+   com menos de 10 entregas anteriores, ordenada pelo modelo.
+3. Clicar numa linha ou escolher a encomenda no menu para ver o detalhe.
+4. Marcar ou retirar do acompanhamento (simulação mantida apenas na sessão).
+5. Descarregar a lista prioritária e, quando desejado, revelar os resultados históricos
+   e comparar as estratégias com a mesma capacidade.
 
 ## Execução
 
-No Hugging Face, carregar TODOS os ficheiros desta pasta na raiz de um Space Gradio e selecionar hardware CPU Basic. Não é necessário GPU, token, API externa nem treino no servidor. O SDK é instalado pelo README; pandas e Plotly pelo requirements.txt.
+No Hugging Face, carregar todos os ficheiros desta pasta na raiz de um Space Gradio
+com hardware CPU Basic. Não é necessário GPU, token, API externa ou novo treino.
 
-Localmente: `pip install gradio==6.31.0 -r requirements.txt` e `python app.py`.
+Localmente, numa instalação Python 3.12:
 
-## Origem
+    pip install gradio==6.31.0 -r requirements.txt
+    python app.py
 
-Os ficheiros encomendas_demo.csv e metadados.json são gerados pela secção 8.5 do notebook 02_modelos.ipynb, com os scores da secção 6.2: gradient boosting afinado, com 45 variáveis, retreinado com as encomendas aprovadas e com data estimada anteriores a 2018-07-01. Não são previsões do modelo final treinado com todo o dataset.
+## Dados de entrada
 
-A aplicação repete, de forma interativa, previsões reais: os botões ordenam scores já calculados e não executam um novo modelo. O target não participa na ordenação. Consulte metadados.json para versões, parâmetros, métricas reproduzidas e limitações.
+`encomendas_demo.csv` e `metadados.json` são gerados pela secção 8.5 de
+`02_modelos.ipynb`, com os scores de teste da secção 6.2. A aplicação não calcula
+variáveis nem scores; apenas ordena o que o notebook exporta.
+
+Colunas obrigatórias do CSV: `order_id`, `dia`, `score_modelo`, `score_regra`,
+`route_n_orders_all`, `promised_slack_days_all`, `atraso`, `ordem_original`.
+Colunas usadas no detalhe: `order_approved_at`, `order_estimated_delivery_date`,
+`customer_state`, `route_state`, `n_sellers`, `promised_days`, `route_typical_days_all`,
+`dias_atraso`.
+
+Chaves usadas dos metadados: `rows`, `days`, `training_rows`, `limitations` e
+`min_route_history`.
 
 ## Limites
 
-- Seleção em lote diário completo; não representa decisão imediata em cada aprovação.
-- Só encomendas entregues; cancelamentos e não entregas não são avaliados.
-- Score do modelo não calibrado: não interpretar como probabilidade percentual.
-- Resultados conhecidos não provam que uma intervenção evitaria atrasos.
-- No período de teste, o modelo ficou abaixo da regra de negócio (ver metadados.json); um dia isolado não permite comparar as estratégias.
-- Os valores do target estão ocultos na interface, mas não protegidos no repositório público.
-- Acaso é uma referência determinística com seed lógico 42 via SHA-256; não replica a amostra aleatória exata do notebook.
+Os scores não são probabilidades calibradas. As faixas do score (baixo abaixo de 40,
+intermédio de 40 a 70, elevado a partir de 70) são referências visuais, não limiares validados.
+O target não é usado para ordenar nem aparece antes da revelação.
+O ranking é feito sobre o lote diário completo de encomendas entregues; não simula a
+avaliação imediata de uma nova encomenda na aprovação.
+Identificar um atraso não demonstra que uma intervenção o evitaria. As sugestões de
+ação são heurísticas, não explicações do modelo.
 
-## Dados
-
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). A amostra derivada conserva identificadores anónimos, estados, indicadores operacionais e resultados; não contém nomes, contactos nem texto de reviews. Uso académico. Respeitar os termos da fonte.
+Dados: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).

@@ -68,19 +68,27 @@
     "taxa_de_atraso": 0.06789757664597823
   },
   "avaliacao": {
-    "pr_auc_validacao": 0.16398083353895573,
-    "pr_auc_medio_quatro_voltas": 0.1441130026633211,
+    "pr_auc_validacao": 0.1749006525785491,
+    "pr_auc_medio_quatro_voltas": 0.15698417642542428,
     "pr_auc_teste": 0.055829232130396395,
     "pr_auc_teste_regra_de_negocio": 0.1411426849179636,
     "taxa_de_atraso_teste": 0.0478846307067166,
     "recall_k20_teste_modelo": 0.1048252911813644,
-    "recall_k20_teste_regra_de_negocio": 0.19966722129783693
+    "recall_k20_teste_regra_de_negocio": 0.19966722129783693,
+    "recall_k20_validacao_regra_mais_modelo": 0.17025862068965517,
+    "recall_k20_validacao_regra_de_negocio": 0.16163793103448276,
+    "recall_k20_teste_regra_mais_modelo": 0.19800332778702162
   },
   "regra_de_negocio": {
     "variavel": "promised_slack_days_all",
     "risco": "folga com o sinal trocado (folga mais curta = mais risco)",
     "sinalizadas": "folga < 0",
     "mediana_para_valores_em_falta": 11.209076576071272
+  },
+  "regra_mais_modelo": {
+    "variavel_do_historico": "route_n_orders_all",
+    "historico_minimo_da_rota": 10,
+    "ordenacao": "em cada dia, conta o lugar na regra se a rota tiver pelo menos historico_minimo_da_rota entregas anteriores, senão o lugar no modelo; empates pelo score do modelo"
   },
   "monitorizacao": {
     "variavel": "promised_slack_days_90d",

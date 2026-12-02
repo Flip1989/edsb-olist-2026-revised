@@ -32,16 +32,21 @@ that an intervention will prevent a delay or improve reviews.
   validation in May and June 2018, test in July and August 2018.
 - **Model:** tuned gradient boosting (`HistGradientBoostingClassifier`, balanced class
   weights, 45 features), chosen by the mean PR-AUC over four temporal folds.
-- **Validation:** PR-AUC of 0.164, against 0.110 for a business rule (shortest promised
-  deadline relative to the usual delivery time of the route).
+- **Validation:** PR-AUC of 0.175, against 0.117 for a business rule (shortest promised
+  deadline relative to the usual delivery time of the route). The validation set keeps
+  only orders whose estimated delivery date falls before the test period (7,290 orders),
+  so that no outcome from the test period is used.
 - **Test:** PR-AUC of 0.056 for the model, 0.141 for the business rule and 0.048 for a
   model without information. With 20 orders handled per day, the rule identifies 20.0%
   of the late orders and the model 10.5%. The test period shows a shift in the data:
   much shorter promised deadlines and a different geography of delays.
-- **Recommendation:** use the business rule to choose the orders to handle each day,
-  test the model only in a pilot with a control group, and monitor the promised
-  deadline every week. Details in `notebooks/02_modelos.ipynb`, section 9, and in the
-  Model Card (`models/README.md`).
+- **Recommendation:** use the business rule as the main system, supported by the model
+  in two cases: to break ties between orders with the same slack, and to rank orders on
+  routes with fewer than 10 previous deliveries, where the usual delivery time is not
+  reliable. Retrain the model every month and compare it with the rule on new orders;
+  the model only takes over if it stays ahead for several months in a row (for example,
+  3). Monitor the promised deadline every week. Details in `notebooks/02_modelos.ipynb`,
+  section 9, and in the Model Card (`models/README.md`).
 
 ## What is in this folder
 
@@ -61,7 +66,8 @@ that an intervention will prevent a delay or improve reviews.
 |   `-- 02_modelos.ipynb            modelling, evaluation, interpretation and export
 |-- models                     Model Card (README.md) and config.json. The model file
 |                              (.skops) is made by notebook 02 and is not in Git
-|-- app                        Gradio demo app (Hugging Face Space); its data are made
+|-- app                        Gradio demo app (Hugging Face Space): daily priority list
+|                              (business rule supported by the model); its data are made
 |                              by notebook 02, section 8.5
 |-- reports                    experiment log, attempts log, tuning grids, temporal
 |   |                          validation, feature-delay relation, AI usage log
