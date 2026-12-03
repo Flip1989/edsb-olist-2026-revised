@@ -39,14 +39,19 @@ that an intervention will prevent a delay or improve reviews.
 - **Test:** PR-AUC of 0.056 for the model, 0.141 for the business rule and 0.048 for a
   model without information. With 20 orders handled per day, the rule identifies 20.0%
   of the late orders and the model 10.5%. The test period shows a shift in the data:
-  much shorter promised deadlines and a different geography of delays.
+  much shorter promised deadlines and a different geography of delays. The end of
+  the data (right censoring) does not explain it: without the last orders of the
+  period, the result is the same (notebook 02, section 6.4.3).
 - **Recommendation:** use the business rule as the main system, supported by the model
   in two cases: to break ties between orders with the same slack, and to rank orders on
   routes with fewer than 10 previous deliveries, where the usual delivery time is not
   reliable. Retrain the model every month and compare it with the rule on new orders;
   the model only takes over if it stays ahead for several months in a row (for example,
   3). Monitor the promised deadline every week. Details in `notebooks/02_modelos.ipynb`,
-  section 9, and in the Model Card (`models/README.md`).
+  section 9, and in the Model Card (`models/README.md`). The combination of rule and
+  model was defined after the test evaluation, from the validation results (17.0% of
+  the late orders against 16.2% for the rule, with 20 orders per day); on the test it
+  matches the rule (19.8% against 20.0%), so it still has to be confirmed in a pilot.
 
 ## What is in this folder
 
@@ -122,16 +127,24 @@ Other checks, from the project folder with the environment active:
 | Run the tests | `python -m unittest` |
 
 The demo app runs locally with `pip install gradio==6.31.0 -r app/requirements.txt`
-and `python app/app.py` (see `app/README.md`).
+and `python app/app.py` (see `app/README.md`). It is published as a Hugging Face Space:
+https://huggingface.co/spaces/FilipeJorge/G5-demo-priorizacao
+
+`requirements.txt` lists the packages without versions. The versions that trained and
+saved the model (scikit-learn 1.9.1, pandas 2.3.3, skops 0.16.0) are recorded in
+`models/config.json`; use them to open the exported model.
 
 ## How we work with Git
 
-- `main` always works. Nobody commits directly to `main`.
-- One branch per task (`feat/...`, `fix/...`, `docs/...`), merged through a pull
-  request reviewed by another member.
-- Each commit does one thing, with a message that says what it does.
-- Notebooks are committed as `.ipynb`, with their results.
-- Milestones (status reports, final delivery) are marked with a tag.
+- The first versions of the project were developed in an earlier repository,
+  [Flip1989/edsb-olist-2026](https://github.com/Flip1989/edsb-olist-2026); this
+  repository holds the consolidated version that the professors assess.
+- `main` always works: the notebooks are committed after a full run, with their results,
+  as `.ipynb`.
+- Small changes go straight to `main`; larger reviews go through a branch and a pull
+  request (for example, pull request #1).
+- Each commit says what it changes.
+- The final delivery is marked with a tag.
 
 ## Acknowledgments and references
 
