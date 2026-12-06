@@ -75,9 +75,9 @@
     "taxa_de_atraso_teste": 0.0478846307067166,
     "recall_k20_teste_modelo": 0.1048252911813644,
     "recall_k20_teste_regra_de_negocio": 0.19966722129783693,
-    "recall_k20_validacao_regra_mais_modelo": 0.17025862068965517,
+    "recall_k20_validacao_regra_mais_modelo": 0.16810344827586207,
     "recall_k20_validacao_regra_de_negocio": 0.16163793103448276,
-    "recall_k20_teste_regra_mais_modelo": 0.19800332778702162
+    "recall_k20_teste_regra_mais_modelo": 0.2096505823627288
   },
   "regra_de_negocio": {
     "variavel": "promised_slack_days_all",
@@ -88,7 +88,8 @@
   "regra_mais_modelo": {
     "variavel_do_historico": "route_n_orders_all",
     "historico_minimo_da_rota": 10,
-    "ordenacao": "em cada dia, conta o lugar na regra se a rota tiver pelo menos historico_minimo_da_rota entregas anteriores, senão o lugar no modelo; empates pelo score do modelo"
+    "casas_decimais_da_folga": 2,
+    "ordenacao": "em cada dia, conta o lugar na regra (folga arredondada a casas_decimais_da_folga casas decimais) se a rota tiver pelo menos historico_minimo_da_rota entregas anteriores, senão o lugar no modelo; empates pelo score do modelo"
   },
   "monitorizacao": {
     "variavel": "promised_slack_days_90d",

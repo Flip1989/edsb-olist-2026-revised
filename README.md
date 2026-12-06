@@ -8,7 +8,7 @@ Enterprise Data Science and Analytics, NOVA IMS, 2026-27).
 | Student | Number |
 |---|---|
 | Daniel Belarmino | 20251628 |
-| Filipe André | 20251644 |
+| Filipe Jorge | 20251644 |
 | João Peixeiro | 20241341 |
 | Miguel Luís | 20251627 |
 
@@ -41,12 +41,20 @@ that an intervention will prevent a delay or improve reviews.
   of the late orders and the model 10.5%. The test period shows a shift in the data:
   much shorter promised deadlines and a different geography of delays.
 - **Recommendation:** use the business rule as the main system, supported by the model
-  in two cases: to break ties between orders with the same slack, and to rank orders on
-  routes with fewer than 10 previous deliveries, where the usual delivery time is not
-  reliable. Retrain the model every month and compare it with the rule on new orders;
-  the model only takes over if it stays ahead for several months in a row (for example,
-  3). Monitor the promised deadline every week. Details in `notebooks/02_modelos.ipynb`,
-  section 9, and in the Model Card (`models/README.md`).
+  in two cases: to break ties between orders with the same slack (to the hundredth of a
+  day), and to rank orders on routes with fewer than 10 previous deliveries, where the
+  usual delivery time is not reliable. Each day, the team receives the orders approved
+  the day before, ranked this way, and handles the first *k* according to its capacity. Two randomly drawn
+  days per week are evaluation days with no intervention: the rule, the model and the
+  combined ranking run in parallel without deciding, so that the rankings can be
+  compared every month on outcomes not affected by the intervention, and the real
+  effect of intervening can be measured. The ranking in use is only replaced if another
+  one stays ahead over several months (for example, 3) by a margin set in advance.
+  Retrain the model every month on delivered orders without intervention, and monitor
+  the promised deadline every week. Details in `notebooks/02_modelos.ipynb`, sections
+  7.3 and 9, and in the Model Card (`models/README.md`).
+
+**Live demo:** [Hugging Face Space](https://huggingface.co/spaces/FilipeJorge/G5-demo-priorizacao), the daily priority list replaying the test period (July–August 2018).
 
 ## What is in this folder
 
@@ -55,12 +63,9 @@ that an intervention will prevent a delay or improve reviews.
 |-- README.md                  this file
 |-- requirements.txt           the packages the project needs
 |-- .gitignore                 what Git must never track
-|-- .env.example               the settings the project needs, without values
 |-- data
 |   |-- raw                    the nine Olist CSV files, as received. Not in Git
-|   |-- processed              modelling table and data dictionary, made by notebook 01. Not in Git
-|   |-- interim                (empty)
-|   `-- external               (empty)
+|   `-- processed              modelling table and data dictionary, made by notebook 01. Not in Git
 |-- notebooks
 |   |-- 01_preparacao_dados.ipynb   business and data understanding, data preparation
 |   `-- 02_modelos.ipynb            modelling, evaluation, interpretation and export
@@ -68,12 +73,10 @@ that an intervention will prevent a delay or improve reviews.
 |                              (.skops) is made by notebook 02 and is not in Git
 |-- app                        Gradio demo app (Hugging Face Space): daily priority list
 |                              (business rule supported by the model); its data are made
-|                              by notebook 02, section 8.5
+|                              by notebook 02, section 8.4
 |-- reports                    experiment log, attempts log, tuning grids, temporal
 |   |                          validation, feature-delay relation, AI usage log
 |   `-- generated              charts and data profiles, made by the code. Not in Git
-|-- src                        project settings (config.py) and a raw-data check
-|-- tests                      tests of the code in src
 `-- references                 data source
 ```
 
@@ -96,7 +99,6 @@ You need Python 3.13, Git and Visual Studio Code, as in the course installation 
 
 3. Put the nine Olist CSV files in `data/raw/` (see `references/README.md`).
    They are not in Git on purpose.
-4. Copy `.env.example` to a file called `.env` and fill in your own values.
 
 ## Run
 
@@ -113,13 +115,6 @@ Two switches control the slow steps:
   `reports/generated/`; `False` keeps the existing ones.
 - `REFAZER_AFINACAO` (notebook 02): `True` reruns the tuning grids; `False` reads the
   grids saved in `reports/`.
-
-Other checks, from the project folder with the environment active:
-
-| What | Command |
-|---|---|
-| A first look at the raw data | `python src/check_data.py` |
-| Run the tests | `python -m unittest` |
 
 The demo app runs locally with `pip install gradio==6.31.0 -r app/requirements.txt`
 and `python app/app.py` (see `app/README.md`).

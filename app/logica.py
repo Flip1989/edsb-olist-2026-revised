@@ -10,8 +10,10 @@ DATA = pd.read_csv(BASE / "encomendas_demo.csv", dtype={"order_id": str, "dia": 
 META = json.loads((BASE / "metadados.json").read_text(encoding="utf-8"))
 DATES = sorted(DATA.dia.unique().tolist())
 
-# Limite de histórico da rota: vem dos metadados exportados pelo notebook (secção 8.5).
+# Limite de histórico da rota: vem dos metadados exportados pelo notebook (secção 8.4).
 MIN_ROUTE_HISTORY = int(META["min_route_history"])
+# Casas decimais da folga: vêm dos metadados (secção 8.4).
+SLACK_DECIMALS = int(META["slack_decimals"])
 
 COMBINADA = "Regra + modelo"
 REGRA = "Regra de negócio"
@@ -33,10 +35,11 @@ def lugares(batch):
     As duas listas contêm todas as encomendas do dia. Encomendas com o mesmo valor
     partilham o lugar (o menor). Conta o lugar da regra quando a rota tem pelo menos
     MIN_ROUTE_HISTORY entregas anteriores; caso contrário, conta o lugar do modelo.
+    O lugar na regra usa a folga arredondada a SLACK_DECIMALS casas decimais, a precisão mostrada na lista.
     """
     batch = batch.copy()
     batch["historico_suficiente"] = batch.route_n_orders_all >= MIN_ROUTE_HISTORY
-    batch["lugar_regra"] = batch.score_regra.rank(ascending=False, method="min").astype(int)
+    batch["lugar_regra"] = batch.score_regra.round(SLACK_DECIMALS).rank(ascending=False, method="min").astype(int)
     batch["lugar_modelo"] = batch.score_modelo.rank(ascending=False, method="min").astype(int)
     batch["lugar_conta"] = batch.lugar_regra.where(batch.historico_suficiente, batch.lugar_modelo)
     batch["base"] = batch.historico_suficiente.map({True: "regra", False: "modelo"})
@@ -54,7 +57,7 @@ def ranked(day, strategy, data=None):
         batch["_random"] = batch.order_id.map(lambda x: hashlib.sha256(("42:" + x).encode()).hexdigest())
         return batch.sort_values(["_random", "ordem_original"], kind="stable")
     if strategy == COMBINADA:
-        # Menor lugar primeiro; em empate, decide o score do modelo; depois a ordem original.
+        # Menor lugar primeiro; em empate (mesma folga à centésima de dia), decide o score do modelo; depois, a ordem original.
         return batch.sort_values(["lugar_conta", "score_modelo", "ordem_original"],
                                  ascending=[True, False, True], kind="stable")
     # Regra e modelo puros, tal como avaliados no notebook.

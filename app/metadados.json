@@ -66,11 +66,12 @@
     "skops": "0.16.0"
   },
   "min_route_history": 10,
+  "slack_decimals": 2,
   "scores": {
     "Regra + modelo": {
       "selecionadas_k20": 1124,
-      "atrasos_k20": 119,
-      "recall_k20": 0.19800332778702162
+      "atrasos_k20": 126,
+      "recall_k20": 0.2096505823627288
     },
     "Regra de negócio": {
       "selecionadas_k20": 1124,
@@ -89,7 +90,7 @@
   "mode": "Scores pré-calculados: modelo retreinado com encomendas aprovadas e com data estimada antes de julho de 2018; sem treino no teste.",
   "limitations": [
     "O modelo foi escolhido na validação de maio e junho de 2018 e nas quatro voltas temporais; no teste, ficou abaixo da regra de negócio.",
-    "A regra + modelo foi definida depois da avaliação no teste, com base na validação; no teste, identificou praticamente os mesmos atrasos que a regra.",
+    "A regra + modelo foi definida depois da avaliação no teste, com base na validação; no teste, ficou perto da regra de negócio.",
     "Apenas encomendas entregues. Seleção sobre o lote diário completo, não decisão imediata em cada aprovação.",
     "Scores não calibrados; identificar um atraso não demonstra que uma intervenção o evitaria."
   ]
