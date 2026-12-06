@@ -12,6 +12,8 @@ Enterprise Data Science and Analytics, NOVA IMS, 2026-27).
 | João Peixeiro | 20241341 |
 | Miguel Luís | 20251627 |
 
+**Repository:** [github.com/Flip1989/edsb-olist-2026-revised](https://github.com/Flip1989/edsb-olist-2026-revised), the version assessed by the professors (shared with the course professors). The ZIP submitted on Moodle contains a copy of the final commit, without the data and generated files (see "Set up" and "Run").
+
 ## The problem
 
 Olist is a Brazilian marketplace that connects small sellers to large e-commerce
